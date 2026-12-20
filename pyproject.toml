@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swaf_pinn"
+version = "1.0.0"
+description = "SWAF-PINN: Shallow Water Auxiliary-Flux Physics-Informed Neural Networks"
+readme = "README.md"
+requires-python = ">=3.11"  # jax==0.9.1 requires Python >=3.11
+license = { text = "MIT" }
+authors = [
+    { name = "Hamza Kamil", email = "hkamil@bcamath.org" },
+]
+dependencies = [
+    # Pinned to the versions on the Compute Canada (Rorqual) cluster that
+    # produced the results and checkpoints reported in the paper and README.
+    "jax==0.9.1",
+    "flax==0.12.6",
+    "optax==0.2.4",
+    "soap-jax @ git+https://github.com/haydn-jones/SOAP_JAX@v0.2.0",
+    "numpy==2.1.1",
+    "scipy==1.17.0",
+    "matplotlib==3.10.8",
+    "ml_collections==0.1.1",
+    "absl-py==2.4.0",
+    "tabulate==0.10.0",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "jax_cuda12_plugin==0.9.1",
+    "jax_cuda12_pjrt==0.9.1",
+]
+test = [
+    "pytest>=7",
+]
+
+[tool.setuptools.packages.find]
+include = ["swaf_pinn*"]

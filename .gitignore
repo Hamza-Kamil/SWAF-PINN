@@ -1,0 +1,32 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+venv/
+env/
+.venv/
+*.egg-info/
+.pytest_cache/
+
+# Paper sources (not part of the code release)
+Auxiliary_Flux_Physics_Informed_Neural_Networks_for_Shallow_Water_Flows_with_Topography_and_Bed_Friction/
+
+# Trained checkpoints and predictions -- hosted on Zenodo, not in git
+# (they are outputs; predictions.pkl is regenerated from a checkpoint with config.mode = "predict").
+# The reference data (data.npy, data_gauges.npy) IS kept in git, so every example runs out of the box.
+Examples/*/*/ckpt/
+Examples/*/*/predictions.pkl
+Examples/*/*/logs/
+
+# Figures written by Evaluation/plotter.py into the example folders
+Examples/*/*/*.pdf
+Examples/*/*/*.png
+
+# Logs & credentials
+*.log
+*.out
+Canada_cluster.txt
